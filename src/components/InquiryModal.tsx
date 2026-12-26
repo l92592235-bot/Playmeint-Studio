@@ -285,7 +285,7 @@ export function InquiryModal({ open, brand, onClose }: InquiryModalProps) {
                   href={`mailto:${CONTACT_EMAIL}`}
                   className="text-xs font-medium text-[#4B5563] hover:text-[#0E1116] transition-colors underline underline-offset-4 decoration-[#C8CFD8]"
                 >
-                  Or email {CONTACT_EMAIL} directly
+                  Or contact our team directly by email
                 </a>
               </div>
             </form>
@@ -307,7 +307,7 @@ export function InquiryModal({ open, brand, onClose }: InquiryModalProps) {
             </h2>
             <p className="text-sm text-[#4B5563] mt-1.5 leading-relaxed">
               Send your pre-filled brief directly to{' '}
-              <span className="font-medium text-[#0E1116]">{CONTACT_EMAIL}</span> so we can kick off your 24-hour custom build.
+              <span className="font-medium text-[#0E1116]">our studio team</span> so we can kick off your 24-hour custom build.
             </p>
 
             <pre className="mt-5 p-4 rounded-xl bg-[#F6F7F9] border border-[#E2E6EC] text-xs font-sans text-[#374151] whitespace-pre-wrap leading-relaxed max-h-52 overflow-y-auto">
