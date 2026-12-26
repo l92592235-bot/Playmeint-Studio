@@ -92,7 +92,7 @@ export function BrandSimulator({
                   type="button"
                   onClick={() => onSelectGamePreset(game)}
                   aria-pressed={isActive}
-                  className={`h-9 lg:h-8 px-3 text-xs font-semibold rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer flex items-center justify-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0E1116] ${
+                  className={`min-h-[44px] lg:min-h-0 lg:h-8 px-3 text-xs font-semibold rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer flex items-center justify-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0E1116] ${
                     isActive
                       ? 'bg-[#FFFFFF] text-[#0E1116] shadow-sm'
                       : 'text-[#4B5563] hover:text-[#0E1116]'
@@ -121,12 +121,12 @@ export function BrandSimulator({
         </div>
       </div>
 
-      {/* Horizontal Brand Customization Inputs */}
-      <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
-        <div className="sm:col-span-5">
+      {/* Responsive Brand Customization Inputs (1+2 on mobile, single row on desktop) */}
+      <div className="grid grid-cols-2 sm:grid-cols-12 gap-3.5">
+        <div className="col-span-2 sm:col-span-5">
           <label
             htmlFor="brand-name-input"
-            className="block text-xs font-medium text-[#374151] mb-1"
+            className="block text-xs font-medium text-[#374151] mb-1.5"
           >
             Brand Name
           </label>
@@ -137,14 +137,14 @@ export function BrandSimulator({
             maxLength={32}
             onChange={(e) => onUpdateBrand({ brandName: e.target.value })}
             placeholder="e.g. Northwind Studio"
-            className="w-full h-11 px-3 text-sm text-[#0E1116] bg-[#FAFBFD] border border-[#D8DDE5] rounded-lg placeholder:text-[#9CA3AF] focus:outline-none focus:bg-[#FFFFFF] focus:border-[#0E1116] transition-colors"
+            className="w-full h-11 min-h-[44px] px-3 text-sm text-[#0E1116] bg-[#FAFBFD] border border-[#D8DDE5] rounded-lg placeholder:text-[#9CA3AF] focus:outline-none focus:bg-[#FFFFFF] focus:border-[#0E1116] transition-colors"
           />
         </div>
 
-        <div className="sm:col-span-4">
+        <div className="col-span-1 sm:col-span-4">
           <label
             htmlFor="coupon-code-input"
-            className="block text-xs font-medium text-[#374151] mb-1"
+            className="block text-xs font-medium text-[#374151] mb-1.5"
           >
             Discount Code
           </label>
@@ -155,18 +155,18 @@ export function BrandSimulator({
             maxLength={20}
             onChange={(e) => onUpdateBrand({ couponCode: e.target.value.toUpperCase() })}
             placeholder="SAVE20"
-            className="w-full h-11 px-3 text-sm font-mono font-medium tracking-wide text-[#0E1116] uppercase bg-[#FAFBFD] border border-[#D8DDE5] rounded-lg placeholder:text-[#9CA3AF] focus:outline-none focus:bg-[#FFFFFF] focus:border-[#0E1116] transition-colors"
+            className="w-full h-11 min-h-[44px] px-3 text-sm font-mono font-medium tracking-wide text-[#0E1116] uppercase bg-[#FAFBFD] border border-[#D8DDE5] rounded-lg placeholder:text-[#9CA3AF] focus:outline-none focus:bg-[#FFFFFF] focus:border-[#0E1116] transition-colors"
           />
         </div>
 
-        <div className="sm:col-span-3">
+        <div className="col-span-1 sm:col-span-3">
           <label
             htmlFor="brand-color-picker"
-            className="block text-xs font-medium text-[#374151] mb-1"
+            className="block text-xs font-medium text-[#374151] mb-1.5"
           >
             Brand Color
           </label>
-          <div className="flex items-center h-11 px-2 gap-2 bg-[#FAFBFD] border border-[#D8DDE5] rounded-lg focus-within:bg-[#FFFFFF] focus-within:border-[#0E1116] transition-colors">
+          <div className="flex items-center h-11 min-h-[44px] px-2 gap-2 bg-[#FAFBFD] border border-[#D8DDE5] rounded-lg focus-within:bg-[#FFFFFF] focus-within:border-[#0E1116] transition-colors">
             <input
               id="brand-color-picker"
               type="color"

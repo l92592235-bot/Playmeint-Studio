@@ -170,7 +170,7 @@ export const PhoneMockup = memo(function PhoneMockup({
   return (
     <div className="relative flex flex-col items-center w-full">
       {/* Sleek Borderless Smartphone Frame */}
-      <div className="relative z-10 w-full max-w-[296px] md:max-w-full lg:max-w-[336px]">
+      <div className="relative z-10 w-full max-w-[min(352px,calc(100vw-40px))] md:max-w-full lg:max-w-[336px]">
         {/* Side hardware buttons */}
         <span
           aria-hidden="true"
@@ -198,7 +198,7 @@ export const PhoneMockup = memo(function PhoneMockup({
           }`}
         >
           {/* Inner Display Screen */}
-          <div className="relative w-full aspect-[390/810] rounded-[33px] overflow-hidden bg-[#0E1116] flex flex-col transform-gpu">
+          <div className="relative w-full aspect-[390/700] md:aspect-[390/810] rounded-[33px] overflow-hidden bg-[#0E1116] flex flex-col transform-gpu">
             {/* Slim Top Safe-Area so original game UI is never obstructed */}
             <div
               aria-hidden="true"

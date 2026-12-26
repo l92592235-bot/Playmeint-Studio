@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowRight, Check, Copy, Mail } from 'lucide-react';
+import { ArrowRight, Check, ChevronLeft, ChevronRight, Copy, Mail } from 'lucide-react';
 import {
   BRAND_LOGO_PATH,
   CONTACT_EMAIL,
@@ -69,21 +69,53 @@ export default function App() {
   const [isBrandCustomized, setIsBrandCustomized] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
-  const phoneSlotRefs = useRef<Partial<Record<SectorTheme, HTMLDivElement | null>>>({});
+  const carouselRef = useRef<HTMLDivElement | null>(null);
+  const scrollTimerRef = useRef<number | null>(null);
+  const isProgrammaticScrollRef = useRef(false);
+  const programmaticClearTimerRef = useRef<number | null>(null);
   const didMountRef = useRef(false);
 
-  // Keep the active phone centered cleanly inside the horizontal mobile carousel (< md)
+  const activeIndex = Math.max(
+    0,
+    SHOWCASE_GAMES.findIndex((g) => g.id === activeGameId)
+  );
+
+  // Align carousel on mobile (< md) to the active phone without scrolling the whole page vertically
+  const scrollCarouselToIndex = useCallback((index: number, behavior: ScrollBehavior = 'smooth') => {
+    const el = carouselRef.current;
+    if (!el || window.innerWidth >= 768) return;
+    const targetLeft = index * el.clientWidth;
+    if (Math.abs(el.scrollLeft - targetLeft) < 2) return;
+
+    isProgrammaticScrollRef.current = true;
+    el.scrollTo({ left: targetLeft, behavior });
+
+    if (programmaticClearTimerRef.current) {
+      window.clearTimeout(programmaticClearTimerRef.current);
+    }
+    programmaticClearTimerRef.current = window.setTimeout(
+      () => {
+        isProgrammaticScrollRef.current = false;
+      },
+      behavior === 'smooth' ? 450 : 60
+    );
+  }, []);
+
   useEffect(() => {
     if (!didMountRef.current) {
       didMountRef.current = true;
+      scrollCarouselToIndex(activeIndex, 'auto');
       return;
     }
-    if (window.innerWidth >= 768) return;
-    const node = phoneSlotRefs.current[activeGameId];
-    if (node) {
-      node.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-    }
-  }, [activeGameId]);
+    scrollCarouselToIndex(activeIndex, 'smooth');
+  }, [activeIndex, scrollCarouselToIndex]);
+
+  useEffect(() => {
+    return () => {
+      if (scrollTimerRef.current) window.clearTimeout(scrollTimerRef.current);
+      if (programmaticClearTimerRef.current) window.clearTimeout(programmaticClearTimerRef.current);
+    };
+  }, []);
 
   const accentInk = getContrastTextColor(brand.accentColor);
 
@@ -111,6 +143,35 @@ export default function App() {
       }
     },
     [isBrandCustomized]
+  );
+
+  const handleCarouselScroll = useCallback(() => {
+    if (window.innerWidth >= 768 || isProgrammaticScrollRef.current) return;
+    if (scrollTimerRef.current) window.clearTimeout(scrollTimerRef.current);
+
+    scrollTimerRef.current = window.setTimeout(() => {
+      const el = carouselRef.current;
+      if (!el || el.clientWidth <= 0) return;
+      const idx = Math.max(
+        0,
+        Math.min(SHOWCASE_GAMES.length - 1, Math.round(el.scrollLeft / el.clientWidth))
+      );
+      const nextGame = SHOWCASE_GAMES[idx];
+      if (nextGame && nextGame.id !== activeGameId) {
+        handleActivatePhone(nextGame);
+      }
+    }, 120);
+  }, [activeGameId, handleActivatePhone]);
+
+  const handleStepGame = useCallback(
+    (delta: number) => {
+      const nextIdx = Math.max(0, Math.min(SHOWCASE_GAMES.length - 1, activeIndex + delta));
+      const nextGame = SHOWCASE_GAMES[nextIdx];
+      if (nextGame) {
+        handleActivatePhone(nextGame);
+      }
+    },
+    [activeIndex, handleActivatePhone]
   );
 
   const handleUpdateBrand = useCallback((partial: Partial<BrandConfig>) => {
@@ -187,16 +248,17 @@ export default function App() {
             />
           </div>
 
-          {/* Three Side-by-Side Smartphone Mockups (1 Active Iframe at a Time) */}
-          <div className="mt-10 md:mt-12">
-            <div className="flex md:grid md:grid-cols-3 gap-5 md:gap-5 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory px-5 pb-3 -mx-5 md:mx-0 md:px-0 md:pb-0 items-start">
+          {/* Mobile Single-Phone Focus Carousel (< md) & Desktop 3-Column Grid (md+) */}
+          <div className="mt-8 md:mt-12">
+            <div
+              ref={carouselRef}
+              onScroll={handleCarouselScroll}
+              className="flex md:grid md:grid-cols-3 md:gap-5 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-0 md:mx-0 md:px-0 items-start"
+            >
               {SHOWCASE_GAMES.map((game) => (
                 <div
                   key={game.id}
-                  ref={(node) => {
-                    phoneSlotRefs.current[game.id] = node;
-                  }}
-                  className="snap-center shrink-0 w-[82vw] max-w-[310px] md:w-full md:max-w-none flex justify-center"
+                  className="snap-center shrink-0 w-full px-5 md:w-full md:px-0 flex justify-center"
                 >
                   <PhoneMockup
                     game={game}
@@ -209,9 +271,50 @@ export default function App() {
               ))}
             </div>
 
-            <p className="mt-3 text-center text-xs text-[#6B7280] md:hidden">
-              Swipe to browse all 3 game styles · Only one game runs at a time
-            </p>
+            {/* Mobile Carousel Controls: Previous / Dots / Next */}
+            <div className="mt-5 md:hidden flex items-center justify-between gap-3 max-w-[352px] mx-auto">
+              <button
+                type="button"
+                onClick={() => handleStepGame(-1)}
+                disabled={activeIndex === 0}
+                aria-label="Previous game"
+                className="min-h-[44px] px-3.5 rounded-xl bg-[#FFFFFF] border border-[#DCE1E8] text-xs font-semibold text-[#0E1116] inline-flex items-center gap-1 transition-colors hover:bg-[#F3F5F8] disabled:opacity-35 disabled:cursor-not-allowed whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+                Previous
+              </button>
+
+              <div className="flex items-center gap-2" role="tablist" aria-label="Select game preview">
+                {SHOWCASE_GAMES.map((game, idx) => {
+                  const isSelected = idx === activeIndex;
+                  return (
+                    <button
+                      key={game.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      aria-label={`Show ${game.title}`}
+                      onClick={() => handleActivatePhone(game)}
+                      style={isSelected ? { backgroundColor: brand.accentColor } : undefined}
+                      className={`h-2.5 rounded-full transition-all duration-150 cursor-pointer ${
+                        isSelected ? 'w-6' : 'w-2.5 bg-[#CBD2DC] hover:bg-[#9CA6B5]'
+                      }`}
+                    />
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => handleStepGame(1)}
+                disabled={activeIndex === SHOWCASE_GAMES.length - 1}
+                aria-label="Next game"
+                className="min-h-[44px] px-3.5 rounded-xl bg-[#FFFFFF] border border-[#DCE1E8] text-xs font-semibold text-[#0E1116] inline-flex items-center gap-1 transition-colors hover:bg-[#F3F5F8] disabled:opacity-35 disabled:cursor-not-allowed whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Next
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
         </section>
 
