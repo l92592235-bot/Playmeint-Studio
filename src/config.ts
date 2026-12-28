@@ -1,4 +1,4 @@
-export type SectorTheme = 'honey' | 'cafe' | 'chocolate';
+export type SectorTheme = 'honey' | 'cafe' | 'chocolate' | 'perfume';
 
 export interface BrandConfig {
   brandName: string;
@@ -50,6 +50,16 @@ export const SHOWCASE_GAMES: ShowcaseGame[] = [
     couponCode: 'SWEET15',
     accentColor: '#5C2C16',
     gameUrl: 'https://velvet-cacao-game.vercel.app/',
+  },
+  {
+    id: 'perfume',
+    title: "L'Essence de NAJDEER",
+    shortLabel: 'Luxury Perfume',
+    description: 'Signature fragrance gameplay crafted for luxury oud and perfume houses.',
+    brandName: 'NAJDEER',
+    couponCode: 'NAJDEER15',
+    accentColor: '#3D2E22',
+    gameUrl: 'https://najdeer-l-essence.vercel.app/',
   },
 ];
 

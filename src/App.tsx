@@ -200,8 +200,8 @@ export default function App() {
       <Header accentColor={brand.accentColor} onOpenInquiry={() => setModalOpen(true)} />
 
       <main className="flex-1">
-        {/* Hero & Live 3-Phone Showcase */}
-        <section id="demo" className="max-w-[1200px] mx-auto px-5 sm:px-8 pt-10 pb-16 lg:pt-14 lg:pb-20">
+        {/* Hero & Live 4-Phone Showcase */}
+        <section id="demo" className="max-w-[1280px] mx-auto px-5 sm:px-8 pt-10 pb-16 lg:pt-14 lg:pb-20">
           {/* Centered High-Converting Pitch */}
           <div className="max-w-3xl mx-auto text-center flex flex-col items-center">
             <p className="text-xs sm:text-sm font-medium text-[#4B5563] mb-3.5">
@@ -238,7 +238,7 @@ export default function App() {
           </div>
 
           {/* Horizontal Live Brand Simulator Bar */}
-          <div className="max-w-[1040px] mx-auto mt-10">
+          <div className="max-w-[1120px] mx-auto mt-10">
             <BrandSimulator
               brand={brand}
               activeGameId={activeGameId}
@@ -248,12 +248,12 @@ export default function App() {
             />
           </div>
 
-          {/* Mobile Single-Phone Focus Carousel (< md) & Desktop 3-Column Grid (md+) */}
+          {/* Mobile Single-Phone Focus Carousel (< md), Tablet 2x2 (md), Desktop 4-Column Row (lg+) */}
           <div className="mt-8 md:mt-12">
             <div
               ref={carouselRef}
               onScroll={handleCarouselScroll}
-              className="flex md:grid md:grid-cols-3 md:gap-5 lg:gap-8 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-0 md:mx-0 md:px-0 items-start"
+              className="flex md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-8 lg:gap-5 xl:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-0 md:mx-0 md:px-0 items-start"
             >
               {SHOWCASE_GAMES.map((game) => (
                 <div

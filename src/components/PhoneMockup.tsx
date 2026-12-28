@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Coffee, Droplet, Gift, Play } from 'lucide-react';
+import { Coffee, Droplet, Gem, Gift, Play } from 'lucide-react';
 import {
   getGameTargetOrigin,
   type BrandConfig,
@@ -34,6 +34,16 @@ function SectorMotif({ sector, color }: { sector: SectorTheme; color: string }) 
         style={{ backgroundColor: color, color: getContrastTextColor(color) }}
       >
         <Coffee className="w-8 h-8" strokeWidth={1.8} />
+      </div>
+    );
+  }
+  if (sector === 'perfume') {
+    return (
+      <div
+        className="w-16 h-16 rounded-2xl flex items-center justify-center shadow-sm"
+        style={{ backgroundColor: color, color: getContrastTextColor(color) }}
+      >
+        <Gem className="w-8 h-8" strokeWidth={1.7} />
       </div>
     );
   }
@@ -170,7 +180,7 @@ export const PhoneMockup = memo(function PhoneMockup({
   return (
     <div className="relative flex flex-col items-center w-full">
       {/* Sleek Borderless Smartphone Frame */}
-      <div className="relative z-10 w-full max-w-[min(352px,calc(100vw-40px))] md:max-w-full lg:max-w-[336px]">
+      <div className="relative z-10 w-full max-w-[min(352px,calc(100vw-40px))] md:max-w-[320px] lg:max-w-[300px]">
         {/* Side hardware buttons */}
         <span
           aria-hidden="true"

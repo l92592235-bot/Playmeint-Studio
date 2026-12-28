@@ -80,7 +80,7 @@ export function BrandSimulator({
 
         <div className="flex items-center gap-2.5 min-w-0">
           <div
-            className="grid grid-cols-1 sm:grid-cols-3 lg:flex items-center gap-1 p-1 bg-[#F2F4F7] rounded-xl w-full lg:w-auto"
+            className="grid grid-cols-2 sm:grid-cols-4 lg:flex items-center gap-1 p-1 bg-[#F2F4F7] rounded-xl w-full lg:w-auto"
             role="group"
             aria-label="Game style presets"
           >
@@ -92,7 +92,7 @@ export function BrandSimulator({
                   type="button"
                   onClick={() => onSelectGamePreset(game)}
                   aria-pressed={isActive}
-                  className={`min-h-[44px] lg:min-h-0 lg:h-8 px-3 text-xs font-semibold rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer flex items-center justify-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0E1116] ${
+                  className={`min-h-[44px] lg:min-h-0 lg:h-8 px-2.5 text-xs font-semibold rounded-lg transition-all duration-150 whitespace-nowrap shrink-0 cursor-pointer flex items-center justify-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#0E1116] ${
                     isActive
                       ? 'bg-[#FFFFFF] text-[#0E1116] shadow-sm'
                       : 'text-[#4B5563] hover:text-[#0E1116]'
